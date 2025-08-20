@@ -2,12 +2,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const taskInput = document.getElementById('taskInput');
     const addTaskBtn = document.getElementById('addTaskBtn');
     const taskList = document.getElementById('taskList');
+    const clearCompletedBtn = document.getElementById('clearCompletedBtn');
 
     addTaskBtn.addEventListener('click', addTask);
     taskInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
             addTask();
         }
+    });
+
+    clearCompletedBtn.addEventListener('click', () => {
+        const completedTasks = document.querySelectorAll('#taskList li.completed');
+        completedTasks.forEach(task => {
+            taskList.removeChild(task);
+        });
     });
 
     function addTask() {
